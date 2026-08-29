@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>大学生入学清单</title>
+  <style>
+﻿*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif;color:#2E3A2E;background:linear-gradient(135deg,#fce4ec 0%,#e8f5e9 50%,#e3f2fd 100%);min-height:100vh;overflow-x:hidden}button{font-family:inherit;cursor:pointer;border:none}.hide{display:none!important}#gate,#app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding:0 16px 100px}.glow,.glow2{position:fixed;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none}.glow{width:280px;height:280px;background:#ffb6d5;top:-80px;left:-80px;opacity:.55}.glow2{width:300px;height:300px;background:#a5d6ff;bottom:-100px;right:-80px;opacity:.5}#gate{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:60px}.gate-card{background:rgba(255,255,255,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.6);border-radius:24px;padding:36px 28px;box-shadow:0 8px 32px rgba(0,0,0,.08);width:100%}
+.gate-emoji{font-size:60px;margin-bottom:10px;animation:bounce 1.4s ease-in-out infinite}#gate h1{font-size:24px;margin-bottom:6px}.sub{color:#6B6B6B;font-size:13px;margin-bottom:24px}.pick{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.glass-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);padding:18px 32px;border-radius:20px;font-size:17px;font-weight:700;color:#333;box-shadow:0 6px 20px rgba(0,0,0,.08);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,background .18s}.glass-btn .emoji{font-size:28px}.glass-btn.male:hover{background:rgba(187,222,251,.7)}.glass-btn.female:hover{background:rgba(255,205,210,.7)}
+.glass-btn:active{transform:scale(.94);box-shadow:0 3px 10px rgba(0,0,0,.08);animation: jelly .35s ease}.tip{color:#888;font-size:12px;margin-top:18px}.top{padding:18px 0 8px;position:sticky;top:0;z-index:10;background:linear-gradient(180deg,rgba(244,247,240,.95),rgba(244,247,240,.7));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 20px 20px;margin:0 -16px;padding:14px 16px}.title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#title{font-size:20px}.glass-mini{background:rgba(255,255,255,.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);padding:7px 14px;border-radius:12px;font-size:13px;color:#555;transition:transform .15s}.glass-mini:active{transform:scale(.92);animation:jelly .3s ease}.glass-mini.full{width:100%;background:rgba(255,255,255,.6);padding:14px;font-size:15px;color:#666}
+.progress-card{background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(0,0,0,.05)}.pt{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#666}#count{font-size:18px;color:#4CAF50}.track{height:10px;background:rgba(0,0,0,.06);border-radius:6px;margin:10px 0 4px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#a5d6a7,#4caf50);border-radius:6px;transition:width .4s cubic-bezier(.34,1.56,.64,1)}.pct{font-size:12px;color:#999}.src-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.stat-chip{font-size:11px;color:#666;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.6);padding:3px 8px;border-radius:9px}.stat-chip.has{color:#2E7D32;background:rgba(76,175,80,.15);border-color:rgba(76,175,80,.4)}.stat-chip b{font-size:12px}.stat-chip{cursor:pointer;transition:transform .15s,box-shadow .15s}.stat-chip:active{transform:scale(.92)}.stat-chip.on{background:rgba(76,175,80,.9);border-color:#2E7D32;color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(76,175,80,.35)}.filter-bar{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:8px 12px;background:rgba(255,243,214,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,213,140,.6);border-radius:12px;font-size:13px;color:#B26A00}.filter-bar .filter-label{font-weight:600}.filter-clear{background:rgba(255,255,255,.7);border:1px solid rgba(255,213,140,.7);color:#B26A00;padding:4px 10px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer}.filter-clear:active{transform:scale(.92)}.empty-tip{text-align:center;padding:60px 20px;color:#999;font-size:14px;background:rgba(255,255,255,.5);border-radius:16px;margin-top:16px}
+.cat{margin-top:16px}.cat h2{font-size:14px;color:#666;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;padding-left:6px}.catico{font-size:18px}.items{display:flex;flex-direction:column;gap:10px}.card{background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.05);transition:transform .2s,background .2s}.card:active{transform:scale(.985)}.card.on{background:rgba(232,245,233,.65)}.card-top{display:flex;align-items:center;gap:12px}.cb{width:24px;height:24px;border-radius:50%;border:2px solid #cfd8cf;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;transition:all .2s cubic-bezier(.34,1.56,.64,1)}.cb.on{background:#4CAF50;border-color:#4CAF50;animation:jelly .35s ease}
+.nm{flex:1;font-size:15px;line-height:1.4}.card.on .nm{color:#888;text-decoration:line-through}.must{font-size:11px;color:#B26A00;background:rgba(255,243,214,.9);padding:1px 7px;border-radius:8px;font-weight:600;margin-left:6px}.srcs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.src{background:rgba(255,255,255,.5);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.6);padding:8px 4px;border-radius:12px;font-size:12px;color:#666;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s}.src:active{transform:scale(.9);animation:jelly .3s ease}.src.on{background:rgba(76,175,80,.18);border-color:rgba(76,175,80,.5);color:#2E7D32;font-weight:700}.celebrate{display:none;text-align:center;background:rgba(232,245,233,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.6);color:#2E7D32;padding:14px;border-radius:16px;margin-top:14px;font-weight:600}
+footer{position:fixed;bottom:0;left:0;right:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.5)}@keyframes jelly{0%{transform:scale(.92)}40%{transform:scale(1.06)}70%{transform:scale(.98)}100%{transform:scale(1)}}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  </style>
+</head>
+<body>
+  <section id="gate">
+    <div class="glow"></div>
+    <div class="glow2"></div>
+    <div class="gate-card">
+      <div class="gate-emoji">🎒</div>
+      <h1>大学生入学清单</h1>
+      <p class="sub">请选择你的性别，进入专属清单</p>
+      <div class="pick">
+        <button class="glass-btn male" onclick="pickGender('male')">
+          <span class="emoji">👨</span><span>男生版</span>
+        </button>
+        <button class="glass-btn female" onclick="pickGender('female')">
+          <span class="emoji">👩</span><span>女生版</span>
+        </button>
+      </div>
+      <p class="tip">勾选状态自动保存在浏览器中</p>
+    </div>
+  </section>
+
+  <section id="app" class="hide">
+    <header class="top">
+      <div class="title-row">
+        <h1 id="title">我的入学清单</h1>
+        <button id="repick" class="glass-mini">切换</button>
+      </div>
+      <div class="progress-card">
+        <div class="pt">
+          <span>准备进度</span>
+          <b id="count">0/0</b>
+        </div>
+        <div class="track"><div id="bar" class="bar"></div></div>
+        <span class="pct" id="pct">0%</span>
+        <div class="src-stats" id="src-stats"></div>
+      </div>
+      <div class="filter-bar" id="filter-bar" style="display:none">
+        <span class="filter-label" id="filter-label"></span>
+        <button class="filter-clear" id="clear-filter">查看全部</button>
+      </div>
+    </header>
+    <main id="cats"></main>
+    <div id="done-tip" class="celebrate">🎉 全部准备好啦，开学加油！</div>
+    <footer>
+      <button id="reset" class="glass-mini full">清空勾选</button>
+    </footer>
+  </section>
+
+  <script>
+window.SOURCE_OPTIONS = [
+  { key: 'luggage', label: '行李箱', emoji: '🧳' },
+  { key: 'online', label: '网上买', emoji: '🛒' },
+  { key: 'school', label: '到校买', emoji: '🏪' },
+  { key: 'later', label: '到校后', emoji: '⏳' }
+];
+﻿window.MALE_DATA = [
+  { cat: '个人证件类', icon: '📄', items: [
+    { id: 'm1', name: '身份证及其复印件', must: true },
+    { id: 'm2', name: '录取通知书、高考准考证', must: true },
+    { id: 'm3', name: '户口本及复印件', must: false },
+    { id: 'm4', name: '证件照（1寸、2寸 红白蓝底）', must: true },
+    { id: 'm5', name: '档案', must: true },
+    { id: 'm6', name: '档案袋', must: false },
+    { id: 'm7', name: '银行卡', must: true },
+    { id: 'm8', name: '现金零钱', must: false }
+  ]},
+  { cat: '基础生活用品', icon: '🧴', items: [
+    { id: 'm9', name: '行李箱（24/26寸）+ 通勤双肩包', must: true },
+    { id: 'm10', name: '雨伞（可到校买）', must: false },
+    { id: 'm11', name: '台灯（护眼）', must: false },
+    { id: 'm12', name: '花露水、风油精', must: false },
+    { id: 'm13', name: '卫生纸、湿巾', must: false },
+    { id: 'm14', name: '杀虫剂、除湿剂', must: false },
+    { id: 'm15', name: '小挂锁 + 钥匙', must: false },
+    { id: 'm16', name: '腰带（军训裤子偏大）', must: false },
+    { id: 'm17', name: '指甲刀、剪刀、棉签', must: false },
+    { id: 'm18', name: '饭盒、餐具、洗洁精', must: false },
+    { id: 'm19', name: '衣架', must: false },
+    { id: 'm20', name: '风扇（刚开学较热）', must: false },
+    { id: 'm21', name: '收纳盒、收纳袋', must: false },
+    { id: 'm22', name: '水杯（大容量）', must: true }
+  ]},
+  { cat: '衣物穿搭类', icon: '👕', items: [
+    { id: 'm23', name: '夏秋日常穿搭（3-5套）', must: true },
+    { id: 'm24', name: '内衣裤（多备）', must: true },
+    { id: 'm25', name: '睡衣两套（换洗）', must: false },
+    { id: 'm26', name: '防晒衣、防晒帽', must: false },
+    { id: 'm27', name: '拖鞋、运动鞋、日常鞋', must: true },
+    { id: 'm28', name: '袜子（多备）', must: true },
+    { id: 'm29', name: '帽子', must: false },
+    { id: 'm30', name: '正装', must: false }
+  ]},
+  { cat: '洗漱护理用品', icon: '🪥', items: [
+    { id: 'm31', name: '牙膏、牙刷、漱口杯', must: true },
+    { id: 'm32', name: '洗面奶、洗脸巾', must: false },
+    { id: 'm33', name: '洗发水、护发素', must: true },
+    { id: 'm34', name: '沐浴露', must: true },
+    { id: 'm35', name: '浴巾、浴球', must: false },
+    { id: 'm36', name: '毛巾', must: true },
+    { id: 'm37', name: '洗衣液', must: false },
+    { id: 'm38', name: '内衣洗衣液', must: false },
+    { id: 'm39', name: '肥皂、肥皂盒', must: false },
+    { id: 'm40', name: '洗手液', must: false },
+    { id: 'm41', name: '搓澡巾', must: false },
+    { id: 'm42', name: '鞋刷', must: false }
+  ]},
+  { cat: '床上用品', icon: '🛏️', items: [
+    { id: 'm43', name: '眼罩、耳塞', must: false },
+    { id: 'm44', name: '枕头、枕套', must: true },
+    { id: 'm45', name: '蚊帐、床帘', must: false },
+    { id: 'm46', name: '凉席、床单', must: true },
+    { id: 'm47', name: '被子、被罩', must: true },
+    { id: 'm48', name: '床垫', must: false }
+  ]},
+  { cat: '军训必备用品', icon: '🪖', items: [
+    { id: 'm49', name: '防晒霜', must: true },
+    { id: 'm50', name: '军训专用鞋垫', must: false },
+    { id: 'm51', name: '芦荟胶、面膜（晒后修复）', must: false },
+    { id: 'm52', name: '大水杯', must: true },
+    { id: 'm53', name: '小风扇', must: false },
+    { id: 'm54', name: '藿香正气水', must: false },
+    { id: 'm55', name: '腰带（军训裤子偏大）', must: false },
+    { id: 'm56', name: '一次性吸汗袜子', must: false },
+    { id: 'm57', name: '冰凉贴', must: false }
+  ]},
+  { cat: '电子产品', icon: '📱', items: [
+    { id: 'm58', name: '手机、充电器', must: true },
+    { id: 'm59', name: '电脑、U盘', must: false },
+    { id: 'm60', name: '排插、充电宝', must: true },
+    { id: 'm61', name: '耳机', must: false },
+    { id: 'm62', name: '平板', must: false },
+    { id: 'm63', name: '台灯', must: false },
+    { id: 'm64', name: '手表', must: false },
+    { id: 'm65', name: '剃须刀', must: true }
+  ]},
+  { cat: '常备药品', icon: '💊', items: [
+    { id: 'm66', name: '感冒药', must: false },
+    { id: 'm67', name: '创可贴、棉签', must: false },
+    { id: 'm68', name: '消炎药', must: false },
+    { id: 'm69', name: '酒精、碘伏', must: false },
+    { id: 'm70', name: '止痛药', must: false },
+    { id: 'm71', name: '体温计', must: false },
+    { id: 'm72', name: '退烧药', must: false },
+    { id: 'm73', name: '肠胃药', must: false },
+    { id: 'm74', name: '眼药水', must: false },
+    { id: 'm75', name: '润喉糖', must: false }
+  ]}
+];
+﻿window.FEMALE_DATA = [
+  { cat: '个人证件类', icon: '📄', items: [
+    { id: 'f1', name: '身份证及其复印件', must: true },
+    { id: 'f2', name: '录取通知书、高考准考证', must: true },
+    { id: 'f3', name: '户口本及复印件', must: false },
+    { id: 'f4', name: '证件照（1寸、2寸 红白蓝底）', must: true },
+    { id: 'f5', name: '档案', must: true },
+    { id: 'f6', name: '档案袋', must: false },
+    { id: 'f7', name: '银行卡', must: true },
+    { id: 'f8', name: '现金零钱', must: false }
+  ]},
+  { cat: '基础生活用品', icon: '🧴', items: [
+    { id: 'f9', name: '行李箱（24/26寸）+ 通勤双肩包', must: true },
+    { id: 'f10', name: '雨伞（可到校买）', must: false },
+    { id: 'f11', name: '台灯（护眼）', must: false },
+    { id: 'f12', name: '梳子、折叠镜、发圈、发夹', must: false },
+    { id: 'f13', name: '花露水、香薰、风油精', must: false },
+    { id: 'f14', name: '卫生纸、湿巾、卫生巾', must: false },
+    { id: 'f15', name: '杀虫剂、除湿剂', must: false },
+    { id: 'f16', name: '小挂锁 + 钥匙', must: false },
+    { id: 'f17', name: '腰带（军训裤子偏大）', must: false },
+    { id: 'f18', name: '指甲刀、剪刀、棉签', must: false },
+    { id: 'f19', name: '饭盒、餐具、洗洁精', must: false },
+    { id: 'f20', name: '衣架', must: false },
+    { id: 'f21', name: '风扇（刚开学较热）', must: false },
+    { id: 'f22', name: '收纳盒、收纳袋', must: false },
+    { id: 'f23', name: '水杯（大容量）', must: true }
+  ]},
+  { cat: '衣物穿搭类', icon: '👕', items: [
+    { id: 'f24', name: '夏秋日常穿搭（3-5套）', must: true },
+    { id: 'f25', name: '内衣裤（多备）', must: true },
+    { id: 'f26', name: '睡衣两套（换洗）', must: false },
+    { id: 'f27', name: '防晒衣、防晒帽', must: false },
+    { id: 'f28', name: '拖鞋、运动鞋、日常鞋', must: true },
+    { id: 'f29', name: '袜子（多备）', must: true },
+    { id: 'f30', name: '帽子', must: false },
+    { id: 'f31', name: '正装', must: false }
+  ]},
+  { cat: '洗漱护理用品', icon: '🪥', items: [
+    { id: 'f32', name: '牙膏、牙刷、漱口杯', must: true },
+    { id: 'f33', name: '洗面奶、洗脸巾', must: false },
+    { id: 'f34', name: '卸妆油、卸妆棉', must: false },
+    { id: 'f35', name: '洗发水、护发素', must: true },
+    { id: 'f36', name: '沐浴露', must: true },
+    { id: 'f37', name: '浴巾、干发帽', must: false },
+    { id: 'f38', name: '毛巾、浴球', must: true },
+    { id: 'f39', name: '洗衣液', must: false },
+    { id: 'f40', name: '内衣洗衣液', must: false },
+    { id: 'f41', name: '肥皂、肥皂盒', must: false },
+    { id: 'f42', name: '洗手液', must: false },
+    { id: 'f43', name: '搓澡巾', must: false },
+    { id: 'f44', name: '鞋刷', must: false }
+  ]},
+  { cat: '护肤品', icon: '🧴', items: [
+    { id: 'f45', name: '面膜', must: false },
+    { id: 'f46', name: '面霜、眼霜', must: false },
+    { id: 'f47', name: '水乳', must: true },
+    { id: 'f48', name: '护手霜', must: false },
+    { id: 'f49', name: '身体乳', must: false },
+    { id: 'f50', name: '润唇', must: false },
+    { id: 'f51', name: '护发精油', must: false },
+    { id: 'f52', name: '防晒霜', must: true }
+  ]},
+  { cat: '化妆品', icon: '💄', items: [
+    { id: 'f53', name: '粉底液', must: false },
+    { id: 'f54', name: '眼影', must: false },
+    { id: 'f55', name: '遮瑕膏', must: false },
+    { id: 'f56', name: '眼线笔', must: false },
+    { id: 'f57', name: '口红', must: false },
+    { id: 'f58', name: '腮红', must: false },
+    { id: 'f59', name: '眉笔', must: false },
+    { id: 'f60', name: '修容', must: false },
+    { id: 'f61', name: '散粉', must: false },
+    { id: 'f62', name: '美瞳', must: false },
+    { id: 'f63', name: '定妆喷雾', must: false }
+  ]},
+  { cat: '床上用品', icon: '🛏️', items: [
+    { id: 'f64', name: '眼罩、耳塞', must: false },
+    { id: 'f65', name: '枕头、枕套', must: true },
+    { id: 'f66', name: '蚊帐、床帘', must: false },
+    { id: 'f67', name: '凉席、床单', must: true },
+    { id: 'f68', name: '被子、被罩', must: true },
+    { id: 'f69', name: '床垫', must: false }
+  ]},
+  { cat: '军训必备用品', icon: '🪖', items: [
+    { id: 'f70', name: '防晒霜', must: true },
+    { id: 'f71', name: '军训专用鞋垫', must: false },
+    { id: 'f72', name: '芦荟胶、面膜（晒后修复）', must: false },
+    { id: 'f73', name: '大水杯', must: true },
+    { id: 'f74', name: '小风扇', must: false },
+    { id: 'f75', name: '藿香正气水', must: false },
+    { id: 'f76', name: '腰带（军训裤子偏大）', must: false },
+    { id: 'f77', name: '一次性吸汗袜子', must: false },
+    { id: 'f78', name: '冰凉贴', must: false }
+  ]},
+  { cat: '电子产品', icon: '📱', items: [
+    { id: 'f79', name: '手机、充电器', must: true },
+    { id: 'f80', name: '电脑、U盘', must: false },
+    { id: 'f81', name: '排插、充电宝', must: true },
+    { id: 'f82', name: '耳机', must: false },
+    { id: 'f83', name: '平板', must: false },
+    { id: 'f84', name: '手表', must: false }
+  ]},
+  { cat: '常备药品', icon: '💊', items: [
+    { id: 'f85', name: '感冒药', must: false },
+    { id: 'f86', name: '创可贴、棉签', must: false },
+    { id: 'f87', name: '消炎药', must: false },
+    { id: 'f88', name: '酒精、碘伏', must: false },
+    { id: 'f89', name: '止痛药', must: false },
+    { id: 'f90', name: '体温计', must: false },
+    { id: 'f91', name: '退烧药', must: false },
+    { id: 'f92', name: '肠胃药', must: false },
+    { id: 'f93', name: '眼药水', must: false },
+    { id: 'f94', name: '润喉糖', must: false }
+  ]},
+  { cat: '女性卫生用品', icon: '🌸', items: [
+    { id: 'f95', name: '卫生巾（日用）', must: true },
+    { id: 'f96', name: '卫生巾（夜用 / 安心裤）', must: true },
+    { id: 'f97', name: '一次性内裤', must: false },
+    { id: 'f98', name: '私处护理液', must: false },
+    { id: 'f99', name: '暖宫贴 / 暖宝宝', must: false },
+    { id: 'f100', name: '私处湿巾', must: false }
+  ]}
+];
+﻿var STORE_KEY = 'freshman_v2';
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); }
+  catch (e) { return {}; }
+}
+var saved = load();
+var state = {
+  gender: saved.gender || null,
+  checked: saved.checked || {},
+  src: saved.src || {},
+  filterSrc: saved.filterSrc || null
+};
+function save() {
+  localStorage.setItem(STORE_KEY, JSON.stringify({
+    gender: state.gender,
+    checked: state.checked,
+    src: state.src,
+    filterSrc: state.filterSrc
+  }));
+}
+function getData() {
+  return state.gender === 'male' ? window.MALE_DATA : window.FEMALE_DATA;
+}
+function pickGender(g) {
+  state.gender = g;
+  save();
+  document.getElementById('gate').classList.add('hide');
+  document.getElementById('app').classList.remove('hide');
+  document.getElementById('title').textContent =
+    g === 'male' ? '男生版入学清单' : '女生版入学清单';
+  render();
+}
+function toggleItem(id) {
+  if (state.checked[id]) delete state.checked[id];
+  else state.checked[id] = true;
+  save();
+  render();
+}
+function setSrc(id, key) {
+  state.src[id] = key;
+  save();
+  render();
+}
+function setFilter(key) {
+  state.filterSrc = (state.filterSrc === key) ? null : key;
+  save();
+  render();
+}
+function clearFilter() {
+  state.filterSrc = null;
+  save();
+  render();
+}
+function allowedSrcs(it, catName) {
+  var name = it.name;
+  var docKeywords = ['身份证', '录取通知书', '准考证', '档案', '户口本', '银行卡', '现金', '证件照'];
+  for (var i = 0; i < docKeywords.length; i++) {
+    if (name.indexOf(docKeywords[i]) !== -1) return ['luggage'];
+  }
+  if (catName === '常备药品') return ['luggage', 'school'];
+  if (name.indexOf('润喉糖') !== -1) return ['luggage', 'online', 'school'];
+  return window.SOURCE_OPTIONS.map(function (o) { return o.key; });
+}
+function srcBtns(it, catName) {
+  var allow = allowedSrcs(it, catName);
+  var html = '';
+  window.SOURCE_OPTIONS.forEach(function (o) {
+    if (allow.indexOf(o.key) === -1) return;
+    var on = state.src[it.id] === o.key ? ' on' : '';
+    html += '<button class="src' + on + '" data-id="' + it.id + '" data-key="' + o.key + '">'
+      + o.emoji + o.label + '</button>';
+  });
+  return html;
+}
+function render() {
+  var data = getData();
+  var filterMode = !!state.filterSrc;
+  var total = 0, done = 0;
+  var html = '';
+  data.forEach(function (c) {
+    var rows = '';
+    c.items.forEach(function (it) {
+      if (filterMode) {
+        if (!state.checked[it.id] || state.src[it.id] !== state.filterSrc) return;
+      }
+      total++;
+      var isC = !!state.checked[it.id];
+      if (isC) done++;
+      var must = it.must ? ' <span class="must">必带</span>' : '';
+      var on = isC ? ' on' : '';
+      rows += '<div class="card' + on + '">';
+      rows += '<div class="card-top" data-id="' + it.id + '">';
+      rows += '<div class="cb' + on + '">' + (isC ? '✓' : '') + '</div>';
+      rows += '<div class="nm">' + it.name + must + '</div>';
+      rows += '</div>';
+      rows += '<div class="srcs">' + srcBtns(it, c.cat) + '</div>';
+      rows += '</div>';
+    });
+    if (filterMode && !rows) return;
+    html += '<section class="cat"><h2><span class="catico">' + c.icon + '</span>' + c.cat + '</h2><div class="items">' + rows + '</div></section>';
+  });
+  if (filterMode && total === 0) {
+    var fo = window.SOURCE_OPTIONS.find(function (o) { return o.key === state.filterSrc; });
+    var fLabel = fo ? (fo.emoji + ' ' + fo.label) : '';
+    html = '<div class="empty-tip">还没有勾选 ' + fLabel + ' 的物品哦～<br>先到「全部」中勾选并选择来源吧</div>';
+  }
+  document.getElementById('cats').innerHTML = html;
+  var pct = total ? Math.round(done * 100 / total) : 0;
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('count').textContent = done + '/' + total;
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('done-tip').style.display = (!filterMode && total && done === total) ? 'block' : 'none';
+  var fb = document.getElementById('filter-bar');
+  if (fb) {
+    if (filterMode) {
+      var fo2 = window.SOURCE_OPTIONS.find(function (o) { return o.key === state.filterSrc; });
+      document.getElementById('filter-label').textContent = '筛选中：' + (fo2 ? fo2.emoji + ' ' + fo2.label : '');
+      fb.style.display = 'flex';
+    } else {
+      fb.style.display = 'none';
+    }
+  }
+  renderSrcStats(data);
+}
+function renderSrcStats(data) {
+  var counts = {};
+  window.SOURCE_OPTIONS.forEach(function (o) { counts[o.key] = 0; });
+  data.forEach(function (c) {
+    c.items.forEach(function (it) {
+      if (state.checked[it.id] && state.src[it.id]) {
+        if (counts[state.src[it.id]] !== undefined) counts[state.src[it.id]]++;
+      }
+    });
+  });
+  var html = '';
+  window.SOURCE_OPTIONS.forEach(function (o) {
+    var n = counts[o.key] || 0;
+    var active = state.filterSrc === o.key ? ' on' : '';
+    html += '<span class="stat-chip' + (n > 0 ? ' has' : '') + active + '" data-key="' + o.key + '">'
+      + o.emoji + ' ' + o.label + ' <b>' + n + '</b></span>';
+  });
+  document.getElementById('src-stats').innerHTML = html;
+}
+function bind() {
+  document.body.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== document.body) {
+      if (t.classList && t.classList.contains('card-top')) {
+        toggleItem(t.dataset.id);
+        return;
+      }
+      if (t.classList && t.classList.contains('src')) {
+        setSrc(t.dataset.id, t.dataset.key);
+        return;
+      }
+      if (t.classList && t.classList.contains('stat-chip')) {
+        setFilter(t.dataset.key);
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+  var cf = document.getElementById('clear-filter');
+  if (cf) cf.addEventListener('click', clearFilter);
+  document.getElementById('reset').addEventListener('click', function () {
+    if (confirm('清空所有勾选与来源？')) {
+      state.checked = {};
+      state.src = {};
+      save();
+      render();
+    }
+  });
+  document.getElementById('repick').addEventListener('click', function () {
+    if (confirm('重新选择性别？当前数据保留。')) {
+      document.getElementById('gate').classList.remove('hide');
+      document.getElementById('app').classList.add('hide');
+    }
+  });
+}
+function init() {
+  bind();
+  if (state.gender) pickGender(state.gender);
+}
+document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
